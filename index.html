@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brasa Burguer | O verdadeiro sabor da brasa</title>
+<meta name="description" content="Brasa Burguer: hambúrgueres artesanais preparados na brasa. Site demonstrativo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================
+   1. VARIÁVEIS (paleta e medidas) - edite aqui as cores
+   ========================================================== */
+:root{
+  --carvao:#171717; --marrom:#302018; --laranja:#D96B27; --dourado:#F2B544;
+  --creme:#F5EBDD; --branco:#FFFFFF;
+  --raio:20px; --max:1160px;
+  --titulo:'Playfair Display',Georgia,serif;
+  --texto:'Inter',system-ui,sans-serif;
+}
+/* ==========================================================
+   2. BASE
+   ========================================================== */
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font-family:var(--texto);background:var(--carvao);color:var(--creme);line-height:1.65;font-size:17px;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.container{width:min(100% - 40px,var(--max));margin-inline:auto}
+section{padding:96px 0}
+h1,h2,h3{font-family:var(--titulo);line-height:1.15}
+h2{font-size:clamp(2rem,4vw,3rem);color:var(--branco)}
+.eyebrow{color:var(--dourado);text-transform:uppercase;letter-spacing:.18em;font-size:.8rem;font-weight:600;display:block;margin-bottom:12px}
+.section-head{max-width:640px;margin-bottom:48px}
+.section-head p{opacity:.8;margin-top:12px}
+/* ==========================================================
+   3. BOTÕES
+   ========================================================== */
+.btn{display:inline-block;padding:14px 28px;border-radius:999px;font-weight:600;border:2px solid var(--laranja);background:var(--laranja);color:var(--branco);cursor:pointer;transition:transform .25s,box-shadow .25s,background .25s;font-size:1rem;font-family:inherit}
+.btn:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(217,107,39,.35);background:#e57a35}
+.btn-outline{background:transparent;color:var(--creme);border-color:var(--creme)}
+.btn-outline:hover{background:var(--creme);color:var(--carvao);box-shadow:none}
+.btn-sm{padding:10px 20px;font-size:.9rem}
+/* ==========================================================
+   4. IMAGENS SUBSTITUÍVEIS (com placeholder se faltar o arquivo)
+   ========================================================== */
+.img-slot{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--marrom),#1f1410);display:flex;align-items:center;justify-content:center}
+.img-slot::before{content:attr(data-label);position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;font-size:.8rem;color:var(--dourado);opacity:.7;letter-spacing:.05em;border:1px dashed rgba(242,181,68,.35);border-radius:inherit}
+.img-slot img{position:relative;width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.img-slot img.sem-imagem{display:none}
+/* ==========================================================
+   5. CABEÇALHO
+   ========================================================== */
+header{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(23,23,23,.9);backdrop-filter:blur(10px);border-bottom:1px solid rgba(245,235,221,.08)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+.logo{font-family:var(--titulo);font-weight:900;font-size:1.5rem;color:var(--branco)}
+.logo span{color:var(--laranja)}
+.logo-icone{display:inline-block;vertical-align:middle;margin:-4px 8px 0 0}
+.menu{display:flex;align-items:center;gap:30px;list-style:none}
+.menu a{font-size:.95rem;opacity:.85;transition:color .2s,opacity .2s}
+.menu a:hover{color:var(--dourado);opacity:1}
+.menu-toggle{display:none;background:none;border:0;color:var(--creme);font-size:1.8rem;cursor:pointer}
+/* ==========================================================
+   6. HERO
+   ========================================================== */
+.hero{padding:140px 0 90px;background:radial-gradient(circle at 80% 30%,rgba(217,107,39,.25),transparent 55%),var(--carvao)}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.hero h1{font-size:clamp(2.6rem,6vw,4.6rem);color:var(--branco);margin-bottom:20px}
+.hero h1 em{color:var(--laranja);font-style:normal}
+.hero p{max-width:480px;opacity:.85;margin-bottom:32px}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap}
+.hero-img{aspect-ratio:1/1;border-radius:var(--raio);border-radius:40% 60% 55% 45%/50% 45% 55% 50%;box-shadow:0 30px 70px rgba(0,0,0,.5),0 0 0 6px rgba(242,181,68,.15)}
+/* ==========================================================
+   7. DIFERENCIAIS
+   ========================================================== */
+.diferenciais{background:var(--marrom)}
+.dif-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.dif{padding:30px 24px;border-radius:var(--raio);background:rgba(23,23,23,.45);border:1px solid rgba(242,181,68,.15);transition:transform .3s,border-color .3s}
+.dif:hover{transform:translateY(-6px);border-color:var(--dourado)}
+.dif .icone{font-size:1.9rem;margin-bottom:14px}
+.dif h3{font-size:1.25rem;color:var(--dourado);margin-bottom:8px}
+.dif p{font-size:.95rem;opacity:.8}
+/* ==========================================================
+   8. CARDÁPIO
+   ========================================================== */
+.filtros{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:36px}
+.filtro{padding:10px 22px;border-radius:999px;border:1px solid rgba(245,235,221,.25);background:transparent;color:var(--creme);cursor:pointer;font-family:inherit;font-size:.95rem;transition:all .25s}
+.filtro:hover{border-color:var(--dourado)}
+.filtro.ativo{background:var(--dourado);color:var(--carvao);border-color:var(--dourado);font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:24px}
+.card{background:var(--marrom);border-radius:var(--raio);overflow:hidden;display:flex;flex-direction:column;transition:transform .3s,box-shadow .3s}
+.card:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.card:hover img{transform:scale(1.06)}
+.card .img-slot{aspect-ratio:4/3}
+.card-body{padding:22px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card h3{font-size:1.3rem;color:var(--branco)}
+.card p{font-size:.93rem;opacity:.78;flex:1}
+.card-foot{display:flex;align-items:center;justify-content:space-between;margin-top:10px}
+.preco{font-family:var(--titulo);font-size:1.4rem;color:var(--dourado);font-weight:700}
+.card.oculto{display:none}
+/* ==========================================================
+   9. COMBOS
+   ========================================================== */
+.combos{background:linear-gradient(160deg,var(--marrom),#1d120d)}
+.combo{display:grid;grid-template-columns:1fr 1fr;background:var(--carvao);border-radius:var(--raio);overflow:hidden;border:1px solid rgba(217,107,39,.35);transition:transform .3s}
+.combo:hover{transform:translateY(-6px)}
+.combo:hover img{transform:scale(1.06)}
+.combo .img-slot{min-height:220px}
+.combo-body{padding:26px;display:flex;flex-direction:column;gap:8px;justify-content:center}
+.selo{align-self:flex-start;background:var(--laranja);color:var(--branco);font-size:.72rem;font-weight:600;padding:4px 12px;border-radius:999px;letter-spacing:.08em;text-transform:uppercase}
+.combo h3{font-size:1.4rem;color:var(--branco)}
+.combo p{font-size:.93rem;opacity:.78}
+.combos .grid{grid-template-columns:repeat(auto-fill,minmax(420px,1fr))}
+/* ==========================================================
+   10. SOBRE NÓS
+   ========================================================== */
+.sobre-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.sobre-img{aspect-ratio:4/5;border-radius:var(--raio);box-shadow:-14px 14px 0 var(--laranja)}
+.sobre p{opacity:.85;margin-top:16px}
+.numeros{display:flex;gap:36px;margin-top:30px}
+.numeros strong{display:block;font-family:var(--titulo);font-size:2rem;color:var(--dourado)}
+.numeros span{font-size:.85rem;opacity:.75}
+/* ==========================================================
+   11. GALERIA
+   ========================================================== */
+.galeria{background:var(--marrom)}
+.galeria-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.galeria-grid .img-slot{aspect-ratio:1/1;border-radius:16px}
+.galeria-grid .img-slot:hover img{transform:scale(1.08)}
+.galeria-grid .img-slot:nth-child(1),.galeria-grid .img-slot:nth-child(6){grid-column:span 2;grid-row:span 2;aspect-ratio:auto}
+/* ==========================================================
+   12. CONTATO
+   ========================================================== */
+.contato-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.info-item{margin-bottom:22px}
+.info-item h3{font-family:var(--texto);font-size:.8rem;letter-spacing:.15em;text-transform:uppercase;color:var(--dourado);margin-bottom:4px}
+.redes{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
+.redes a{padding:8px 18px;border:1px solid rgba(245,235,221,.25);border-radius:999px;font-size:.9rem;transition:all .25s}
+.redes a:hover{background:var(--dourado);color:var(--carvao);border-color:var(--dourado)}
+.mapa{min-height:320px;border-radius:var(--raio);border:1px dashed rgba(242,181,68,.4)}
+.mapa::before{font-size:.95rem}
+/* ==========================================================
+   13. RODAPÉ
+   ========================================================== */
+footer{background:#0f0f0f;padding:56px 0 28px;font-size:.92rem}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:36px;margin-bottom:36px}
+footer h4{color:var(--dourado);margin-bottom:12px;font-size:.85rem;letter-spacing:.12em;text-transform:uppercase}
+footer li{list-style:none;margin-bottom:6px;opacity:.8}
+footer a:hover{color:var(--dourado)}
+.copy{border-top:1px solid rgba(245,235,221,.1);padding-top:20px;text-align:center;opacity:.6;font-size:.85rem}
+/* ==========================================================
+   14. ANIMAÇÕES DE ENTRADA
+   ========================================================== */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+.reveal.visivel{opacity:1;transform:none}
+.sem-movimento .reveal{opacity:1;transform:none;transition:none}.sem-movimento{scroll-behavior:auto}
+/* ==========================================================
+   15. RESPONSIVO
+   ========================================================== */
+@media (max-width:960px){
+  .dif-grid{grid-template-columns:repeat(2,1fr)}
+  .hero-grid,.sobre-grid,.contato-grid{grid-template-columns:1fr}
+  .hero-img{max-width:440px;margin-inline:auto}
+  .galeria-grid{grid-template-columns:repeat(3,1fr)}
+  .galeria-grid .img-slot:nth-child(1),.galeria-grid .img-slot:nth-child(6){grid-column:span 2;grid-row:span 1}
+  .combos .grid{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  section{padding:68px 0}
+  .menu-toggle{display:block}
+  .menu{position:absolute;top:72px;left:0;right:0;flex-direction:column;background:var(--carvao);padding:24px 0;gap:20px;display:none;border-bottom:1px solid rgba(245,235,221,.1)}
+  .menu.aberto{display:flex}
+  .combo{grid-template-columns:1fr}
+  .dif-grid,.foot-grid{grid-template-columns:1fr}
+  .galeria-grid{grid-template-columns:repeat(2,1fr)}
+  .numeros{gap:22px}
+}
+
+/* ==========================================================
+   ANIMAÇÕES (versão animada)
+   Propriedades individuais (scale, translate, rotate) são usadas
+   para não conflitar com o "transform" dos efeitos de entrada e hover.
+   ========================================================== */
+/* Barra de progresso da rolagem */
+#progresso{position:fixed;top:0;left:0;height:3px;width:100%;transform:scaleX(0);transform-origin:left;background:linear-gradient(90deg,var(--laranja),var(--dourado));z-index:100}
+/* Brasas no hero */
+.hero{position:relative;overflow:hidden}
+#brasas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.hero .container{position:relative;z-index:1}
+/* Título: brilho de brasa */
+.hero h1 em{animation:brilho 2.8s ease-in-out infinite alternate}
+@keyframes brilho{from{text-shadow:0 0 0 rgba(217,107,39,0)}to{text-shadow:0 0 28px rgba(217,107,39,.75),0 0 6px rgba(242,181,68,.45)}}
+/* Imagem do hero: flutuar, zoom lento e parallax do mouse */
+.hero-img.visivel{animation:flutuar 6s ease-in-out infinite}
+@keyframes flutuar{0%,100%{translate:0 0}50%{translate:0 -14px}}
+.hero-img img{animation:zoomlento 16s ease-in-out infinite alternate;translate:calc(var(--mx,0) * 14px) calc(var(--my,0) * 14px);transition:translate .4s ease-out}
+@keyframes zoomlento{from{scale:1.06}to{scale:1.2}}
+/* Vídeo em loop (opcional) */
+.slot-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s;z-index:2}
+.slot-video.pronto{opacity:1}
+/* Galeria: zoom lento escalonado (Ken Burns) */
+.galeria-grid .img-slot img{animation:zoomlento 14s ease-in-out infinite alternate}
+.galeria-grid .img-slot:nth-child(2n) img{animation-duration:18s;animation-delay:-4s}
+.galeria-grid .img-slot:nth-child(3n) img{animation-duration:16s;animation-delay:-8s}
+/* Logo: ícone flutua e inclina ao passar o mouse */
+.logo-icone{animation:flutuar-logo 3.2s ease-in-out infinite;transition:rotate .35s}
+@keyframes flutuar-logo{0%,100%{translate:0 0}50%{translate:0 -3px}}
+.logo:hover .logo-icone{rotate:-10deg}
+/* Faixa em movimento */
+.faixa{background:var(--laranja);color:var(--carvao);overflow:hidden;white-space:nowrap;border-block:1px solid rgba(0,0,0,.15)}
+.faixa-trilho{display:inline-flex;animation:faixa 32s linear infinite;will-change:transform}
+.faixa:hover .faixa-trilho{animation-play-state:paused}
+.faixa span{padding:14px 34px;font-family:var(--titulo);font-weight:700;font-size:1.05rem;letter-spacing:.02em}
+@keyframes faixa{to{transform:translateX(-50%)}}
+/* Botões: brilho que passa */
+.btn{position:relative;overflow:hidden}
+.btn::after{content:"";position:absolute;top:0;left:-120%;width:60%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg);transition:left .7s}
+.btn:hover::after{left:140%}
+/* Cards: inclinação 3D com o mouse (JS define o transform) */
+.card,.combo{transform-style:preserve-3d;will-change:transform}
+/* Respeita quem prefere menos movimento */
+.sem-movimento *,.sem-movimento *::before,.sem-movimento *::after{animation:none!important;transition-duration:.01ms!important}
+.sem-movimento .faixa-trilho{transform:none}
+
+</style>
+</head>
+<body>
+
+<!-- ANIMAÇÃO: barra de progresso da rolagem -->
+<div id="progresso" aria-hidden="true"></div>
+
+<!-- =========================================================
+     
+     ========================================================= -->
+
+<!-- ==================== CABEÇALHO ==================== -->
+<header>
+  <div class="container nav">
+    <a href="#inicio" class="logo">
+    <svg class="logo-icone" width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <!-- Pão de cima -->
+      <path d="M8 14 Q20 4 32 14" stroke="#D49548" stroke-width="4" fill="#E8B060" stroke-linecap="round"/>
+      <!-- Alface -->
+      <path d="M9 18 Q13 16 17 18 Q21 20 25 18 Q29 16 31 18" stroke="#4CAF50" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <!-- Carne -->
+      <rect x="7" y="21" width="26" height="4" rx="2" fill="#8B4513"/>
+      <!-- Queijo -->
+      <path d="M10 25 L15 29 L20 25 L25 29 L30 25" stroke="#FFD700" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- Pão de baixo -->
+      <rect x="8" y="31" width="24" height="3" rx="1.5" fill="#E8B060"/>
+    </svg>
+    Brasa<span>Burguer</span></a>
+    <button class="menu-toggle" aria-label="Abrir menu" aria-expanded="false">&#9776;</button>
+    <ul class="menu">
+      <li><a href="#inicio">Início</a></li>
+      <li><a href="#cardapio">Cardápio</a></li>
+      <li><a href="#combos">Combos</a></li>
+      <li><a href="#sobre">Sobre Nós</a></li>
+      <li><a href="#contato">Contato</a></li>
+      <li><a class="btn btn-sm" data-pedido="Olá! Gostaria de fazer um pedido.">Fazer pedido</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+<!-- ==================== HERO ==================== -->
+<section class="hero" id="inicio">
+  <!-- ANIMAÇÃO: brasas e faíscas subindo (desenhadas por código, no <script>) -->
+  <canvas id="brasas" aria-hidden="true"></canvas>
+  <div class="container hero-grid">
+    <div class="reveal">
+      <span class="eyebrow">Hamburgueria artesanal</span>
+      <h1>O verdadeiro sabor da <em>brasa.</em></h1>
+      <p>Blends selecionados, pão fresquinho e aquele toque defumado que só o fogo de verdade entrega. Conheça o cardápio e escolha o seu favorito.</p>
+      <div class="hero-actions">
+        <a href="#cardapio" class="btn">Ver nosso cardápio</a>
+        <a class="btn btn-outline" data-pedido="Olá! Gostaria de fazer um pedido.">Fazer pedido</a>
+      </div>
+    </div>
+    <!-- IMAGEM DO HERO: substitua por imagens/hero-brasa.jpg -->
+    <div class="img-slot hero-img reveal" data-label="Imagem do Hero (hero-brasa.jpg)">
+      <img src="brasaburguer_logo.png" alt="Hambúrguer artesanal na brasa">
+      <!-- VÍDEO EM LOOP (opcional): coloque videos/hero-brasa.mp4 (e, se quiser, hero-brasa.webm).
+           Enquanto o arquivo não existir, o vídeo fica invisível e a foto aparece normalmente.
+           Para usar GIF ou WebP animado em vez de vídeo: troque o src da <img> acima pelo arquivo animado. -->
+      <video class="slot-video" autoplay muted loop playsinline preload="metadata" poster="imagens/hero-brasa.jpg" aria-hidden="true">
+        <source src="imagens/videos/hero-brasa.mp4" type="video/mp4">
+        <source src="imagens/videos/hero-brasa.webm" type="video/webm">
+      </video>
+    </div>
+  </div>
+</section>
+
+<!-- ANIMAÇÃO: faixa de texto em movimento (conteúdo repetido 2x para o loop ficar contínuo) -->
+<div class="faixa" aria-hidden="true"><div class="faixa-trilho"><span>🔥 Feito na brasa</span><span>🥩 Blend artesanal</span><span>🍞 Pão fresquinho</span><span>🧀 Queijo derretido</span><span>✨ Sabor de verdade</span><span>🔥 Feito na brasa</span><span>🥩 Blend artesanal</span><span>🍞 Pão fresquinho</span><span>🧀 Queijo derretido</span><span>✨ Sabor de verdade</span></div></div>
+
+<!-- ==================== DIFERENCIAIS ==================== -->
+<section class="diferenciais">
+  <div class="container dif-grid">
+    <div class="dif reveal"><div class="icone">🔥</div><h3>Feito na brasa</h3><p>Cada blend é grelhado na hora, com sabor defumado e suculência.</p></div>
+    <div class="dif reveal"><div class="icone">🥩</div><h3>Ingredientes selecionados</h3><p>Carnes nobres, queijos de qualidade e vegetais frescos.</p></div>
+    <div class="dif reveal"><div class="icone">🍞</div><h3>Pães fresquinhos</h3><p>Brioche macio, assado diariamente para abraçar o hambúrguer.</p></div>
+    <div class="dif reveal"><div class="icone">✨</div><h3>Combinações especiais</h3><p>Receitas autorais que unem tradição e criatividade.</p></div>
+  </div>
+</section>
+
+<!-- ==================== CARDÁPIO ====================
+     
+     ================================================== -->
+<section id="cardapio">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Cardápio</span>
+      <h2>Escolha o seu preferido</h2>
+      <p>Preços e itens demonstrativos.</p>
+    </div>
+    <div class="filtros" role="tablist">
+      <button class="filtro ativo" data-filtro="todos">Todos</button>
+      <button class="filtro" data-filtro="tradicionais">Tradicionais</button>
+      <button class="filtro" data-filtro="especiais">Especiais</button>
+      <button class="filtro" data-filtro="acompanhamentos">Acompanhamentos</button>
+      <button class="filtro" data-filtro="bebidas">Bebidas</button>
+    </div>
+    <div class="grid">
+      <!-- Tradicionais -->
+      <article class="card reveal" data-cat="tradicionais">
+        <!-- FOTO: imagens/burger-classico.jpg -->
+        <div class="img-slot" data-label="burger-classico.jpg"><img src="brasa_classico.png" alt="Brasa Clássico"></div>
+        <div class="card-body"><h3>Brasa Clássico</h3><p>Hambúrguer 160g na brasa, queijo prato, alface, tomate e maionese da casa.</p>
+        <div class="card-foot"><span class="preco">R$ 28,90</span><a class="btn btn-sm" data-pedido="Olá! Quero pedir o Brasa Clássico.">Pedir</a></div></div>
+      </article>
+      <article class="card reveal" data-cat="tradicionais">
+        <!-- FOTO: imagens/burger-cheddar.jpg -->
+        <div class="img-slot" data-label="burger-cheddar.jpg"><img src="burguer_cheddar.png" alt="Cheddar Bacon"></div>
+        <div class="card-body"><h3>Cheddar Bacon</h3><p>Hambúrguer 160g, cheddar cremoso, bacon crocante e cebola caramelizada.</p>
+        <div class="card-foot"><span class="preco">R$ 32,90</span><a class="btn btn-sm" data-pedido="Olá! Quero pedir o Cheddar Bacon.">Pedir</a></div></div>
+      </article>
+      <article class="card reveal" data-cat="tradicionais">
+        <!-- FOTO: imagens/burger-duplo.jpg -->
+        <div class="img-slot" data-label="burger-duplo.jpg"><img src="duplo_carvão.png" alt="Duplo Carvão"></div>
+        <div class="card-body"><h3>Duplo Carvão</h3><p>Dois hambúrgueres de 120g, queijo prato duplo, picles e molho defumado.</p>
+        <div class="card-foot"><span class="preco">R$ 36,90</span><a class="btn btn-sm" data-pedido="Olá! Quero pedir o Duplo Carvão.">Pedir</a></div></div>
+      </article>
+      <!-- Especiais -->
+      <article class="card reveal" data-cat="especiais">
+        <!-- FOTO: imagens/burger-especial.jpg -->
+        <div class="img-slot" data-label="burger-especial.jpg"><img src="inferno_dourado.png" alt="Inferno Dourado"></div>
+        <div class="card-body"><h3>Inferno Dourado</h3><p>Blend 180g, queijo provolone grelhado, geleia de pimenta, rúcula e crispy de cebola.</p>
+        <div class="card-foot"><span class="preco">R$ 42,90</span><a class="btn btn-sm" data-pedido="Olá! Quero pedir o Inferno Dourado.">Pedir</a></div></div>
+      </article>
+      <article class="card reveal" data-cat="especiais">
+        <!-- FOTO: imagens/burger-costela.jpg -->
+        <div class="img-slot" data-label="burger-costela.jpg"><img src="costela_barbecue.png" alt="Costela Barbecue"></div>
+        <div class="card-body"><h3>Costela Barbecue</h3><p>Costela desfiada por 12h, barbecue artesanal, queijo coalho e farofa de bacon.</p>
+        <div class="card-foot"><span class="preco">R$ 46,90</span><a class="btn btn-sm" data-pedido="Olá! Quero pedir o Costela Barbecue.">Pedir</a></div></div>
+      </article>
+      <article class="card reveal" data-cat="especiais">
+        <!-- FOTO: imagens/burger-veggie.jpg -->
+        <div class="img-slot" data-label="burger-veggie.jpg"><img src="burguer_veggie.png" alt="Horta na Brasa"></div>
+        <div class="card-body"><h3>Horta na Brasa</h3><p>Burger de grão-de-bico e cogumelos, queijo vegano, tomate seco e pesto.</p>
+        <div class="card-foot"><span class="preco">R$ 34,90</span><a class="btn btn-sm" data-pedido="Olá! Quero pedir o Horta na Brasa.">Pedir</a></div></div>
+      </article>
+      <!-- Acompanhamentos -->
+      <article class="card reveal" data-cat="acompanhamentos">
+        <!-- FOTO: imagens/acomp-batata.jpg -->
+        <div class="img-slot" data-label="acomp-batata.jpg"><img src="batata_rustica.png" alt="Batata rústica"></div>
+        <div class="card-body"><h3>Batata Rústica</h3><p>Batatas com casca, alho e alecrim, acompanha molho da casa.</p>
+        <div class="card-foot"><span class="preco">R$ 18,90</span><a class="btn btn-sm" data-pedido="Olá! Quero pedir a Batata Rústica.">Pedir</a></div></div>
+      </article>
+      <article class="card reveal" data-cat="acompanhamentos">
+        <!-- FOTO: imagens/acomp-onion.jpg -->
+        <div class="img-slot" data-label="acomp-onion.jpg"><img src="onion_rings.png" alt="Onion rings"></div>
+        <div class="card-body"><h3>Onion Rings</h3><p>Anéis de cebola empanados e crocantes, com molho barbecue.</p>
+        <div class="card-foot"><span class="preco">R$ 19,90</span><a class="btn btn-sm" data-pedido="Olá! Quero pedir Onion Rings.">Pedir</a></div></div>
+      </article>
+      <!-- Bebidas -->
+      <article class="card reveal" data-cat="bebidas">
+        <!-- FOTO: imagens/bebida-limonada.jpg -->
+        <div class="img-slot" data-label="bebida-limonada.jpg"><img src="limonada.png" alt="Limonada"></div>
+        <div class="card-body"><h3>Limonada da Casa</h3><p>Limão siciliano, hortelã e um toque de gengibre. 500ml.</p>
+        <div class="card-foot"><span class="preco">R$ 12,90</span><a class="btn btn-sm" data-pedido="Olá! Quero pedir a Limonada da Casa.">Pedir</a></div></div>
+      </article>
+      <article class="card reveal" data-cat="bebidas">
+        <!-- FOTO: imagens/bebida-artesanal.jpg -->
+        <div class="img-slot" data-label="bebida-artesanal.jpg"><img src="refrigerantes.png" alt="Refrigerante"></div>
+        <div class="card-body"><h3>Refrigerante Lata</h3><p>Opções variadas, 350ml, geladinho.</p>
+        <div class="card-foot"><span class="preco">R$ 7,00</span><a class="btn btn-sm" data-pedido="Olá! Quero pedir um refrigerante.">Pedir</a></div></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== COMBOS ==================== -->
+<section class="combos" id="combos">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Ofertas</span>
+      <h2>Combos que valem a fome</h2>
+    </div>
+    <div class="grid">
+      <article class="combo reveal">
+        <!-- FOTO: imagens/combo-individual.jpg -->
+        <div class="img-slot" data-label="combo-individual.jpg"><img src="combo_individual.jpeg" alt="Combo Individual"></div>
+        <div class="combo-body"><span class="selo">Mais pedido</span><h3>Combo Individual</h3><p>Brasa Clássico, batata rústica e refrigerante.</p>
+        <div class="card-foot"><span class="preco">R$ 44,90</span><a class="btn btn-sm" data-pedido="Olá! Quero o Combo Individual.">Pedir</a></div></div>
+      </article>
+      <article class="combo reveal">
+        <!-- FOTO: imagens/combo-casal.jpg -->
+        <div class="img-slot" data-label="combo-casal.jpg"><img src="combo_casal.png" alt="Combo Casal"></div>
+        <div class="combo-body"><span class="selo">Para dividir</span><h3>Combo Casal</h3><p>2 hambúrgueres à escolha, batata grande e 2 limonadas.</p>
+        <div class="card-foot"><span class="preco">R$ 89,90</span><a class="btn btn-sm" data-pedido="Olá! Quero o Combo Casal.">Pedir</a></div></div>
+      </article>
+      <article class="combo reveal">
+        <!-- FOTO: imagens/combo-familia.jpg -->
+        <div class="img-slot" data-label="combo-familia.jpg"><img src="combo_familia.png" alt="Combo Família"></div>
+        <div class="combo-body"><span class="selo">Família</span><h3>Combo Família</h3><p>4 hambúrgueres, 2 porções de acompanhamento e 4 bebidas.</p>
+        <div class="card-foot"><span class="preco">R$ 169,90</span><a class="btn btn-sm" data-pedido="Olá! Quero o Combo Família.">Pedir</a></div></div>
+      </article>
+      <article class="combo reveal">
+        <!-- FOTO: imagens/combo-brasa.jpg -->
+        <div class="img-slot" data-label="combo-brasa.jpg"><img src="combo_especial.jpeg" alt="Combo Brasa Especial"></div>
+        <div class="combo-body"><span class="selo">Especial</span><h3>Combo Brasa Especial</h3><p>Inferno Dourado, onion rings e limonada da casa.</p>
+        <div class="card-foot"><span class="preco">R$ 64,90</span><a class="btn btn-sm" data-pedido="Olá! Quero o Combo Brasa Especial.">Pedir</a></div></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== SOBRE NÓS ==================== -->
+<section class="sobre" id="sobre">
+  <div class="container sobre-grid">
+    <!-- IMAGEM SOBRE NÓS: imagens/sobre-brasa.jpg -->
+    <div class="img-slot sobre-img reveal" data-label="sobre-brasa.jpg"><img src="sobre_brasa_burguer.png" alt="Preparo dos hambúrgueres na brasa"></div>
+    <div class="reveal">
+      <span class="eyebrow">Nossa história</span>
+      <h2>Paixão por fogo e sabor</h2>
+      <p>A Brasa Burguer nasceu da vontade de servir um hambúrguer de verdade: carne selecionada, pão feito no dia e muito tempo de dedicação na grelha.</p>
+      <p>Cada receita é pensada com cuidado, do ponto da carne ao molho da casa, para que cada mordida tenha o sabor da brasa e o aconchego de um encontro entre amigos.</p>
+      <div class="numeros"><div><strong>100%</strong><span>na brasa</span></div><div><strong>12</strong><span>receitas autorais</span></div><div><strong>+5 mil</strong><span>burgers/ano*</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== GALERIA ==================== -->
+<section class="galeria" id="galeria">
+  <div class="container">
+    <div class="section-head reveal"><span class="eyebrow">Galeria</span><h2>Do fogo ao prato</h2></div>
+    <div class="galeria-grid">
+      <!-- Troque cada imagem individualmente: galeria-01.jpg ... galeria-08.jpg -->
+      <div class="img-slot reveal" data-label="galeria-01.jpg"><img src="galeria-01.png" alt="Hambúrguer artesanal"></div>
+      <div class="img-slot reveal" data-label="galeria-02.jpg"><img src="galeria-02.jpeg" alt="Ingredientes frescos"></div>
+      <div class="img-slot reveal" data-label="galeria-03.jpg"><img src="galeria-03.jpeg" alt="Preparo na chapa"></div>
+      <div class="img-slot reveal" data-label="galeria-04.jpg"><img src="galeria-04.png" alt="Ambiente da hamburgueria"></div>
+      <div class="img-slot reveal" data-label="galeria-05.jpg"><img src="galeria-05.png" alt="Batatas rústicas"></div>
+      <div class="img-slot reveal" data-label="galeria-06.jpg"><img src="galeria-06.jpeg" alt="Brasa e fogo"></div>
+      <div class="img-slot reveal" data-label="galeria-07.jpg"><img src="galeria-07.png" alt="Pães assados"></div>
+      <div class="img-slot reveal" data-label="galeria-08.jpg"><img src="galeria-08.jpeg" alt="Bebidas geladas"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== LOCALIZAÇÃO E CONTATO ==================== -->
+<section id="contato">
+  <div class="container contato-grid">
+    <div class="reveal">
+      <span class="eyebrow">Contato</span>
+      <h2>Venha nos visitar</h2>
+      <p style="opacity:.8;margin:12px 0 28px">Dados demonstrativos.</p>
+      <div class="info-item"><h3>Endereço</h3>Rua Exemplo, 123 - Bairro Centro<br>Cidade - UF (fictício)</div>
+      <div class="info-item"><h3>Horário</h3>Ter a Dom: 18h às 23h30<br>Segunda: fechado</div>
+      <div class="info-item"><h3>Telefone e WhatsApp</h3>(00) 0000-0000<br><a data-pedido="Olá! Vim pelo site." style="color:var(--dourado);cursor:pointer">Chamar no WhatsApp</a></div>
+      <div class="info-item"><h3>Redes sociais</h3>
+        <div class="redes"><a data-rede="instagram" href="#" target="_blank" rel="noopener">Instagram</a><a data-rede="facebook" href="#" target="_blank" rel="noopener">Facebook</a><a data-rede="tiktok" href="#" target="_blank" rel="noopener">TikTok</a></div></div>
+    </div>
+    <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d17311306.454815377!2d61.56369383411575!3d-74.64352502711762!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1spt-BR!2sbr!4v1795702635024!5m2!1spt-BR!2sbr"
+
+ style="width:100%;border:0;border-radius:20px;min-height:320px"
+  loading="lazy" allowfullscreen title="Localização no mapa"></iframe>
+  </div>
+</section>
+</main>
+
+<!-- ==================== RODAPÉ ==================== -->
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div><a href="#inicio" class="logo">Brasa<span>Burguer</span></a><p style="opacity:.7;margin-top:10px;max-width:300px">Hambúrgueres artesanais preparados na brasa, com dedicação em cada detalhe.</p></div>
+      <div><h4>Navegação</h4><ul><li><a href="#inicio">Início</a></li><li><a href="#cardapio">Cardápio</a></li><li><a href="#combos">Combos</a></li><li><a href="#sobre">Sobre Nós</a></li><li><a href="#contato">Contato</a></li></ul></div>
+      <div><h4>Contato</h4><ul><li>(00) 0000-0000</li><li>contato@brasaburguer.exemplo</li><li><a data-rede="instagram" href="#" target="_blank" rel="noopener">Instagram</a> · <a data-rede="facebook" href="#" target="_blank" rel="noopener">Facebook</a></li></ul></div>
+    </div>
+    <p class="copy">© <span id="ano">2026</span> Deyver Matheus. Todos os direitos reservados. Site demonstrativo. *dados ilustrativos.</p>
+  </div>
+</footer>
+
+<script>
+/* ==========================================================
+   CONFIGURAÇÃO:
+   ========================================================== */
+const CONFIG = {
+  whatsapp: "5500000000000", // código do país + DDD + número, só dígitos
+  redes: {
+    instagram: "https://instagram.com/",
+    facebook: "https://facebook.com/",
+    tiktok: "https://tiktok.com/"
+  }
+};
+
+/* Links de WhatsApp: qualquer elemento com data-pedido="mensagem" */
+document.querySelectorAll("[data-pedido]").forEach(el => {
+  el.href = "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(el.dataset.pedido);
+  el.target = "_blank"; el.rel = "noopener";
+});
+/* Redes sociais: elementos com data-rede="nome" */
+document.querySelectorAll("[data-rede]").forEach(el => { el.href = CONFIG.redes[el.dataset.rede] || "#"; });
+
+/* Imagem ausente: esconde o <img> e mantém o espaço reservado */
+document.querySelectorAll(".img-slot img").forEach(img => {
+  img.addEventListener("error", () => img.classList.add("sem-imagem"));
+});
+
+/* Menu mobile */
+const toggle = document.querySelector(".menu-toggle"), menu = document.querySelector(".menu");
+toggle.addEventListener("click", () => {
+  const aberto = menu.classList.toggle("aberto");
+  toggle.setAttribute("aria-expanded", aberto);
+});
+menu.querySelectorAll("a").forEach(a => a.addEventListener("click", () => menu.classList.remove("aberto")));
+
+/* Filtros do cardápio */
+const filtros = document.querySelectorAll(".filtro");
+filtros.forEach(btn => btn.addEventListener("click", () => {
+  filtros.forEach(b => b.classList.remove("ativo")); btn.classList.add("ativo");
+  document.querySelectorAll(".card[data-cat]").forEach(c => {
+    c.classList.toggle("oculto", btn.dataset.filtro !== "todos" && c.dataset.cat !== btn.dataset.filtro);
+  });
+}));
+
+/* Animação de entrada */
+const obs = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) { e.target.classList.add("visivel"); obs.unobserve(e.target); }
+}), { threshold: .12 });
+document.querySelectorAll(".reveal").forEach(el => obs.observe(el));
+
+document.getElementById("ano").textContent = new Date().getFullYear();
+
+/* ==========================================================
+   ANIMAÇÕES (versão animada)
+   ========================================================== */
+/* INTERRUPTOR: false = animações aparecem sempre (bom para testar).
+   true  = respeita a configuração "reduzir movimento" do aparelho (recomendado no site publicado). */
+const RESPEITAR_REDUZIR_MOVIMENTO = false;
+const semMovimento = RESPEITAR_REDUZIR_MOVIMENTO && matchMedia("(prefers-reduced-motion: reduce)").matches;
+if (semMovimento) document.documentElement.classList.add("sem-movimento");
+const temMouse = matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+/* Barra de progresso da rolagem */
+const barra = document.getElementById("progresso");
+const atualizaBarra = () => {
+  const max = document.documentElement.scrollHeight - innerHeight;
+  barra.style.transform = "scaleX(" + (max > 0 ? scrollY / max : 0) + ")";
+};
+addEventListener("scroll", atualizaBarra, { passive: true }); atualizaBarra();
+
+/* Vídeo do hero: só aparece quando o arquivo carrega; some se faltar */
+document.querySelectorAll(".slot-video").forEach(v => {
+  if (semMovimento) { v.removeAttribute("autoplay"); v.pause(); return; }
+  v.addEventListener("canplay", () => v.classList.add("pronto"));
+  v.querySelectorAll("source").forEach(s => s.addEventListener("error", () => {}));
+});
+
+/* Brasas e faíscas (canvas) */
+(function brasas(){
+  if (semMovimento) return;
+  const cv = document.getElementById("brasas"), ctx = cv.getContext("2d");
+  const hero = cv.parentElement;
+  let w, h, dpr, parts = [], visivel = true;
+  const qtd = () => innerWidth < 700 ? 28 : 55;
+  const cores = ["217,107,39", "242,181,68", "255,150,60"];
+  const nova = (inicio) => ({
+    x: Math.random() * w,
+    y: inicio ? Math.random() * h : h + 10,
+    r: 1 + Math.random() * 2.6,
+    v: .35 + Math.random() * .9,
+    amp: 8 + Math.random() * 22,
+    fase: Math.random() * 6.28,
+    c: cores[(Math.random() * cores.length) | 0],
+    vida: 0, dur: 280 + Math.random() * 260
+  });
+  const ajusta = () => {
+    dpr = Math.min(devicePixelRatio || 1, 2);
+    w = hero.clientWidth; h = hero.clientHeight;
+    cv.width = w * dpr; cv.height = h * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    parts = Array.from({ length: qtd() }, () => nova(true));
+  };
+  ajusta(); addEventListener("resize", ajusta);
+  new IntersectionObserver(es => { visivel = es[0].isIntersecting; if (visivel) quadro(); }).observe(hero);
+  function quadro(){
+    if (!visivel) return;
+    ctx.clearRect(0, 0, w, h);
+    for (const p of parts) {
+      p.y -= p.v; p.vida++;
+      p.fase += .02;
+      const x = p.x + Math.sin(p.fase) * p.amp;
+      const alfa = Math.max(0, 1 - p.vida / p.dur) * (.55 + .45 * Math.sin(p.vida * .15));
+      ctx.beginPath();
+      ctx.fillStyle = "rgba(" + p.c + "," + alfa.toFixed(3) + ")";
+      ctx.shadowColor = "rgba(" + p.c + ",.9)"; ctx.shadowBlur = 8;
+      ctx.arc(x, p.y, p.r, 0, 6.283); ctx.fill();
+      if (p.y < -10 || p.vida > p.dur) Object.assign(p, nova(false));
+    }
+    requestAnimationFrame(quadro);
+  }
+  quadro();
+})();
+
+/* Parallax do mouse no hero (só em telas com mouse) */
+if (temMouse && !semMovimento) {
+  const heroSec = document.querySelector(".hero"), heroImg = document.querySelector(".hero-img");
+  heroSec.addEventListener("pointermove", e => {
+    const r = heroSec.getBoundingClientRect();
+    heroImg.style.setProperty("--mx", ((e.clientX - r.left) / r.width - .5).toFixed(3));
+    heroImg.style.setProperty("--my", ((e.clientY - r.top) / r.height - .5).toFixed(3));
+  });
+  heroSec.addEventListener("pointerleave", () => { heroImg.style.setProperty("--mx", 0); heroImg.style.setProperty("--my", 0); });
+
+  /* Inclinação 3D nos cards e combos */
+  document.querySelectorAll(".card, .combo").forEach(c => {
+    c.addEventListener("pointermove", e => {
+      const r = c.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      c.style.transform = "perspective(800px) rotateY(" + (x * 7).toFixed(2) + "deg) rotateX(" + (-y * 7).toFixed(2) + "deg) translateY(-6px)";
+    });
+    c.addEventListener("pointerleave", () => { c.style.transform = ""; });
+  });
+}
+</script>
+</body>
+</html>
